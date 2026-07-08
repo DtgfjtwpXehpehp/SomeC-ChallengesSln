@@ -2,21 +2,7 @@
 {
     internal class Program
     {
-        public static void CheckAdmission(int age, bool hasInvite)
-        {
-            if (age >= 18 && hasInvite)
-            {
-                Console.WriteLine("Welcome! Enjoy the event.");
-            }
-            else if (age >= 18 && !hasInvite)
-            {
-                Console.WriteLine("Access Denied: Missing invitation.");
-            }
-            else
-            {
-                Console.WriteLine("Access Denied: Too young.");
-            }
-        }
+     
 
         static void Main(string[] args)
         {
@@ -41,10 +27,18 @@
                     break;
                 }
 
-                Console.WriteLine("Please enter Y or N.");
+                Console.WriteLine("Please enter Y or N."); 
             }
 
-            CheckAdmission(age, hasInvite);
+            CheckAdmission checkAdmission = new CheckAdmission();
+
+
+
+            string result = checkAdmission.checkAdmission(age, hasInvite);
+
+
+            Console.WriteLine(result); 
+
         }
     }
-}
+} 
